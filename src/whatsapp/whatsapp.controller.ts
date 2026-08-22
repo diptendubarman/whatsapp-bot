@@ -40,14 +40,14 @@ export class WhatsappController {
       'Receives delivery status updates from Twilio for outbound WhatsApp messages.',
   })
   @ApiConsumes('application/x-www-form-urlencoded')
-  @ApiBody({
-    type: TwilioWhatsappStatusDto,
-  })
+  // @ApiBody({
+  //   type: TwilioWhatsappStatusDto,
+  // })
   @ApiResponse({
     status: 200,
     description: 'Status received successfully.',
   })
-  async handleStatus(@Body() body: TwilioWhatsappStatusDto) {
+  async handleStatus(@Body() body: any) {
     return this.whatsappService.handleMessageStatus(body);
   }
 
@@ -58,14 +58,14 @@ export class WhatsappController {
       'Fallback endpoint called when the primary incoming WhatsApp webhook cannot be delivered successfully.',
   })
   @ApiConsumes('application/x-www-form-urlencoded')
-  @ApiBody({
-    type: TwilioWhatsappWebhookDto,
-  })
+  // @ApiBody({
+  //   type: TwilioWhatsappWebhookDto,
+  // })
   @ApiResponse({
     status: 200,
     description: 'Fallback webhook received successfully.',
   })
-  async handleFallback(@Body() body: TwilioWhatsappWebhookDto) {
+  async handleFallback(@Body() body: any) {
     return this.whatsappService.handleFallback(body);
   }
 }

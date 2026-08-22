@@ -14,7 +14,7 @@ export class WhatsappService {
     };
   }
 
-  async handleMessageStatus(body: TwilioWhatsappStatusDto) {
+  async handleMessageStatus(body: any) {
     this.logger.log(`Received WhatsApp message status:`, body);
 
     return {
@@ -22,7 +22,7 @@ export class WhatsappService {
     };
   }
 
-  async handleFallback(body: TwilioWhatsappWebhookDto) {
+  async handleFallback(body: any) {
     this.logger.warn('Received fallback webhook:', {
       messageSid: body.MessageSid,
       from: body.From,
